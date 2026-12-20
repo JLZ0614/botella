@@ -21,6 +21,25 @@
 <link rel="preload" as="image" href="assets/hero-ballena.jpg">
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
+<style>
+#mapa{background:#e8e4d5;color:#182a2c;scroll-margin-top:5rem;padding-block:clamp(3.5rem,8vw,7.5rem)}
+#mapa .m-intro{max-width:38rem;margin:1rem 0 2.4rem}
+#mapa .m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,2vw,2rem);align-items:start;position:relative}
+#mapa .m-grid:before{content:"";position:absolute;top:1.5rem;left:1.5rem;right:1.5rem;border-top:1px dashed #647d70}
+#mapa details{position:relative;border-bottom:1px solid #87978b;min-width:0}
+#mapa summary{display:flex;align-items:flex-start;flex-direction:column;gap:.65rem;cursor:pointer;list-style:none;padding-bottom:1rem;overflow-wrap:anywhere}
+#mapa summary::-webkit-details-marker{display:none}
+#mapa summary:after{content:"+";position:absolute;right:.3rem;top:.58rem;background:#e8e4d5;padding-inline:.35rem;font-size:1.25rem}
+#mapa details[open] summary:after{content:"−"}
+#mapa .m-index{display:grid;place-items:center;min-width:3rem;height:3rem;border-radius:50%;background:#213b39;color:#fff4db;font-size:.84rem;font-weight:700}
+#mapa .m-title{font-size:clamp(1.05rem,2vw,1.55rem);font-weight:700;line-height:1.18}
+#mapa .m-copy{padding:0 0 1.15rem;line-height:1.55}
+#mapa .m-copy p+p{margin-top:.65rem}
+#mapa a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+#mapa summary:focus-visible,#mapa a:focus-visible{outline:2px solid #073f36;outline-offset:4px}
+#mapa .m-path{margin:2rem 0 0;padding-top:1rem;border-top:1px solid #87978b;font-size:.92rem;line-height:1.5}
+@media(max-width:640px){#mapa .m-grid{grid-template-columns:1fr;gap:1.05rem}#mapa .m-grid:before{display:none}#mapa summary{flex-direction:row;align-items:center;padding-right:2rem}#mapa .m-intro{margin-bottom:1.6rem}}
+</style>
 </head>
 <body>
 <a class="skip" href="#pelicula">Saltar a la película</a>
@@ -42,6 +61,7 @@
   <nav class="nav__links" aria-label="Secciones">
     <a href="#pelicula" data-i18n="nav.film">La película</a>
     <a href="#viaje" data-i18n="nav.journey">El viaje</a>
+    <a href="#mapa"><span lang="es" data-map-es>Mapa</span><span lang="zh" data-map-zh hidden>地图</span></a>
     <a href="#datos" data-i18n="nav.facts">Los datos</a>
     <a href="#actua" data-i18n="nav.act">Actúa</a>
   </nav>
@@ -97,6 +117,7 @@
             <span data-i18n="hero.cta">Ver la película</span>
           </button>
           <a class="btn btn--ghost" href="#viaje" data-i18n="hero.cta2">Leer la historia</a>
+          <a class="btn btn--ghost" href="#mapa"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体地图</span></a>
         </div>
       </div>
     </div>
@@ -319,6 +340,29 @@
   </section>
 
   <!-- ── LOS DATOS ──────────────────────────────────────── -->
+  <section class="section" id="mapa" aria-labelledby="mapa-title">
+    <div class="wrap">
+      <p class="kicker"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体地图</span></p>
+      <h2 class="h2" id="mapa-title"><span lang="es" data-map-es>Una botella, tres formas de seguir su viaje</span><span lang="zh" data-map-zh hidden>一只瓶子，三条探索路径</span></h2>
+      <p class="lead m-intro"><span lang="es" data-map-es>Abre cada parada para ver qué cuenta y cómo conecta con las demás.</span><span lang="zh" data-map-zh hidden>打开任意一站，看看它如何讲述故事，又怎样连向下一站。</span></p>
+      <div class="m-grid">
+        <details name="paradas-botella" open>
+          <summary><span class="m-index" aria-hidden="true">01</span><span class="m-title"><span lang="es" data-map-es>Web y cortometraje</span><span lang="zh" data-map-zh hidden>网站与短片</span></span></summary>
+          <div class="m-copy"><p lang="es" data-map-es>Sigue a un tapón que se separa de su botella. Aquí empieza la historia.</p><p lang="zh" data-map-zh hidden>跟着一只与瓶身分离的瓶盖，走进故事的起点。</p><p><a href="#pelicula"><span lang="es" data-map-es>Ver el cortometraje ↑</span><span lang="zh" data-map-zh hidden>观看短片 ↑</span></a></p></div>
+        </details>
+        <details name="paradas-botella">
+          <summary><span class="m-index" aria-hidden="true">02</span><span class="m-title">Instagram</span></summary>
+          <div class="m-copy"><p lang="es" data-map-es>Fotos de botellas con y sin tapón. Las aportaciones del público amplían el recorrido y el perfil remite a la web.</p><p lang="zh" data-map-zh hidden>用有盖与无盖的瓶子照片延展故事；观众也能参与拍摄，从账号返回网站。</p></div>
+        </details>
+        <details name="paradas-botella">
+          <summary><span class="m-index" aria-hidden="true">03</span><span class="m-title"><span lang="es" data-map-es>Fotolibro</span><span lang="zh" data-map-zh hidden>摄影书</span></span></summary>
+          <div class="m-copy"><p lang="es" data-map-es>Un relato fotográfico sobre el viaje de una botella. El recorrido previsto enlaza el libro con Instagram mediante un QR.</p><p lang="zh" data-map-zh hidden>用摄影讲述瓶子的旅程；按原手绘稿，读者可通过书中二维码前往 Instagram。</p></div>
+        </details>
+      </div>
+      <p class="m-path"><span lang="es" data-map-es>Del fotolibro a Instagram, y de Instagram a esta web.</span><span lang="zh" data-map-zh hidden>摄影书 → Instagram → 回到网站。</span></p>
+    </div>
+  </section>
+
   <section class="facts section" id="datos" data-dark>
     <div class="facts__bubbles" aria-hidden="true">
       <span></span><span></span><span></span><span></span><span></span>
@@ -471,5 +515,16 @@
 
 <div class="sr-only" aria-live="polite" id="live"></div>
 <script src="main.js"></script>
+<script>
+(() => {
+  const update = () => {
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    document.querySelectorAll('[data-map-zh]').forEach(node => { node.hidden = !zh; });
+    document.querySelectorAll('[data-map-es]').forEach(node => { node.hidden = zh; });
+  };
+  new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  update();
+})();
+</script>
 </body>
 </html>
