@@ -22,28 +22,34 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-#mapa{background:#e8e4d5;color:#182a2c;scroll-margin-top:5rem;padding-block:clamp(3.5rem,8vw,7.5rem)}
-#mapa .paper-intro{max-width:45rem;margin:.75rem 0 1.65rem}
-#mapa .paper-canvas{overflow:auto;background:#f3edda;border:1px solid #aeb8ad;box-shadow:0 12px 32px #283f3a18}
-#mapa .paper-diagram{display:block;width:100%;min-width:715px;font-family:inherit;color:#204d6c}
-#mapa .paper-arrows path,#mapa .paper-icon{fill:none;stroke:#2d5a77;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#mapa .paper-node rect{fill:#fff6de;stroke:#557891;stroke-width:1.9;stroke-dasharray:7 2 24 2}
-#mapa a.paper-node:hover rect,#mapa a.paper-node:focus-visible rect{fill:#e2eddf;stroke:#1c566c;stroke-width:3}
-#mapa .paper-icon rect{fill:none;stroke:#2d5a77;stroke-dasharray:none}
-#mapa .paper-title{fill:#183e5a;font-size:23px;font-weight:720}
-#mapa .paper-note{fill:#32556a;font-size:15px}
-#mapa .paper-edge{fill:#254f6c;font-size:15px;font-style:italic;paint-order:stroke;stroke:#f3edda;stroke-width:5px;stroke-linejoin:round}
-#mapa .paper-details{margin-top:1.35rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.5rem;align-items:start}
-#mapa .paper-details details{border-bottom:1px solid #87978b;scroll-margin-top:6rem}
-#mapa summary{padding:.68rem 0;color:#204d6c;cursor:pointer;font-weight:700}
-#mapa details[open] summary{color:#25413b}
-#mapa .paper-copy{padding:0 0 1rem;line-height:1.55}
-#mapa .paper-copy a{text-decoration:underline;text-underline-offset:.2em;color:inherit;display:inline-block;margin-top:.4rem}
-#mapa .paper-mobile{display:none}
-#mapa [data-map-es][hidden],#mapa [data-map-zh][hidden]{display:none}
-#mapa summary:focus-visible,#mapa a:focus-visible,#mapa .paper-canvas:focus-visible{outline:2px solid #073f36;outline-offset:3px}
-@media(max-width:720px){#mapa .paper-mobile{display:block;margin:0 0 .45rem;color:#35546b;font-size:.86rem}#mapa .paper-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:410px){#mapa .paper-details{grid-template-columns:1fr}}
+#mapa{background:#e8e4d7;color:var(--ink);scroll-margin-top:1rem;padding-block:clamp(3.5rem,7vw,7.25rem)}
+#mapa [hidden], [data-map-es][hidden], [data-map-zh][hidden]{display:none!important}
+#mapa .route-head{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1rem,5vw,4.5rem);align-items:end;margin-bottom:clamp(1.65rem,4vw,3rem)}
+#mapa .kicker{margin-bottom:1rem;color:#315b55}
+#mapa h2{max-width:18ch;font-size:clamp(2.35rem,5.25vw,4.5rem)}
+#mapa .route-intro{max-width:38ch;color:var(--ink-soft)}
+#mapa .route-intro p{margin:0}
+#mapa .route-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #919c90;border-bottom:1px solid #919c90;margin-bottom:1rem;gap:clamp(.15rem,2vw,2rem)}
+#mapa .route-tab{position:relative;display:flex;align-items:baseline;gap:clamp(.35rem,1.4vw,1.3rem);cursor:pointer;border:0;background:transparent;text-align:left;padding:.6rem clamp(.25rem,1.2vw,1rem);color:#345a54;font-family:var(--font-display);font-size:clamp(1.15rem,2.2vw,1.85rem);line-height:1.25;min-height:44px}
+#mapa .route-tab[aria-selected="true"]{color:#112b27}
+#mapa .route-tab[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:#1f5147}
+#mapa .route-tab:hover{background:#f5f0e5}
+#mapa .route-n,#mapa .route-meta,#mapa figcaption{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase}
+#mapa .route-panel{display:grid;grid-template-columns:1.42fr 1fr;min-width:0;background:#f6f1e7;margin:0 0 1rem}
+#mapa .route-art{display:grid;grid-template-rows:1fr auto;min-width:0;margin:0;background:#112e34;color:#f6f1e7}
+#mapa .route-art img{width:100%;height:auto;aspect-ratio:16/9;align-self:stretch;object-fit:cover}
+#mapa figcaption{padding:.75rem 1rem;color:#d9e3dc}
+#mapa .route-graphic{background:#1d443e}.route-book{background:#233e44!important}
+#mapa .route-object{display:grid;align-content:center;aspect-ratio:16/9;min-height:0;padding:5% 8% 2%;color:#e6c691}
+#mapa .route-object svg{display:block;width:min(78%,360px);margin-inline:auto;max-height:calc(100% - 1rem)}
+#mapa .route-figlabels{display:grid;grid-template-columns:repeat(2,1fr);max-width:380px;margin:0 auto;width:100%;text-align:center;font-size:.82rem;color:#f6f1e7}
+#mapa .route-story{align-self:center;padding:clamp(1.15rem,4.3vw,3.8rem);min-width:0}
+#mapa .route-story h3{margin:.5rem 0 .7rem;font-size:clamp(1.85rem,3.1vw,3.05rem);text-wrap:balance}
+#mapa .route-story p{margin:0}
+#mapa .route-meta{color:#315b55}
+#mapa .route-action{display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-weight:650;color:#204e45;text-underline-offset:.2em}
+#mapa .route-story .route-status{margin-top:1.15rem;padding-top:.7rem;border-top:1px solid #c5c6b7;font-size:.83rem;color:#40534a}
+@media(max-width:740px){#mapa .route-head,#mapa .route-panel{grid-template-columns:1fr}#mapa .route-story{padding:1.15rem}#mapa .route-head{gap:.65rem}#mapa .route-art img{max-height:340px}#mapa .route-object{max-height:340px}}
 </style>
 </head>
 <body>
@@ -345,7 +351,19 @@
   </section>
 
   <!-- ── LOS DATOS ──────────────────────────────────────── -->
-  <section class="section" id="mapa" aria-labelledby="mapa-title"><div class="wrap"><p class="kicker"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体地图</span></p><h2 class="h2" id="mapa-title"><span lang="es" data-map-es>El viaje de una botella</span><span lang="zh" data-map-zh hidden>一只瓶子的旅程</span></h2><p class="lead paper-intro"><span lang="es" data-map-es>Sigue las flechas del esquema de clase. Pulsa una parada para abrir su ficha.</span><span lang="zh" data-map-zh hidden>跟着课堂手绘稿的箭头走，点击任意节点展开。</span></p><p class="paper-mobile"><span lang="es" data-map-es>Desliza el mapa para ver el recorrido completo →</span><span lang="zh" data-map-zh hidden>横向滑动看全图 →</span></p><div class="paper-canvas" tabindex="0" role="region" aria-label="Mapa / 地图"><svg class="paper-diagram" viewBox="0 0 1032 548" aria-labelledby="paper-title"><title id="paper-title">Mapa transmedia interactivo / 跨媒体互动地图</title><defs><pattern id="paper-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#487086" stroke-opacity=".14" stroke-width="1"/></pattern><marker id="paper-arrow" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto-start-reverse"><path d="M1 1l8 5-8 5" fill="none" stroke="#2d5a77" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect width="1032" height="548" fill="#f3edda"/><rect width="1032" height="548" fill="url(#paper-grid)"/><g class="paper-arrows"><path d="M397 179 C331 109 215 107 164 160" marker-end="url(#paper-arrow)"/><path d="M101 254 Q87 276 112 291" marker-end="url(#paper-arrow)"/><path d="M164 373 Q170 398 238 415" marker-end="url(#paper-arrow)"/><path d="M440 418 Q489 361 490 283" marker-end="url(#paper-arrow)"/><path d="M639 256 Q690 306 763 244" marker-end="url(#paper-arrow)"/><path d="M882 171 Q968 138 919 110" marker-end="url(#paper-arrow)"/><path d="M817 67 C710 50 592 60 548 167" marker-end="url(#paper-arrow)"/><path d="M794 276 C739 477 592 509 472 472" marker-end="url(#paper-arrow)"/></g><text class="paper-edge" x="238" y="109"><tspan lang="es" data-map-es>regreso a la web</tspan><tspan lang="zh" data-map-zh hidden>回到网站</tspan></text><text class="paper-edge" x="500" y="366"><tspan lang="es" data-map-es>la gente aporta fotos</tspan><tspan lang="zh" data-map-zh hidden>观众来投稿</tspan></text><text class="paper-edge" x="643" y="303"><tspan lang="es" data-map-es>del feed al papel</tspan><tspan lang="zh" data-map-zh hidden>从动态到纸上</tspan></text><text class="paper-edge" x="644" y="43"><tspan lang="es" data-map-es>un puente de vuelta</tspan><tspan lang="zh" data-map-zh hidden>扫码回流</tspan></text><text class="paper-edge" x="597" y="521"><tspan lang="es" data-map-es>invita a participar</tspan><tspan lang="zh" data-map-zh hidden>再邀请读者参与</tspan></text><a href="#mapa-web" data-map-node="mapa-web" class="paper-node"><g transform="translate(53 170)"><rect rx="7" width="234" height="83"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><path d="M1 3h47v31H1zM1 10h47M6 6h2m4 0h2m4 0h2M13 18h24m-24 6h15"/></g><text class="paper-title" x="59" y="33"><tspan lang="es" data-map-es>Web</tspan><tspan lang="zh" data-map-zh hidden>网站</tspan></text><text class="paper-note" x="59" y="56"><tspan lang="es" data-map-es>Donde empieza el viaje</tspan><tspan lang="zh" data-map-zh hidden>故事由此出发</tspan></text></g></a><a href="#mapa-film" data-map-node="mapa-film" class="paper-node"><g transform="translate(61 295)"><rect rx="7" width="228" height="79"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><path d="M2 12h42v23H2zM0 5l41-4 2 7-41 4zM10 4l5 6m6-7l5 6m6-7l5 6M18 18v12l11-6z"/></g><text class="paper-title" x="59" y="33"><tspan lang="es" data-map-es>Cortometraje</tspan><tspan lang="zh" data-map-zh hidden>短片</tspan></text><text class="paper-note" x="59" y="56"><tspan lang="es" data-map-es>El tapón se separa</tspan><tspan lang="zh" data-map-zh hidden>瓶盖与瓶身分离</tspan></text></g></a><a href="#mapa-ig" data-map-node="mapa-ig" class="paper-node"><g transform="translate(381 175)"><rect rx="7" width="257" height="100"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><rect x="3" y="0" width="32" height="40" rx="3"/><path d="M3 7h32M3 33h32M8 28l7-9 5 5 6-7 5 11Z"/><circle cx="13" cy="14" r="2"/></g><text class="paper-title" x="59" y="33"><tspan lang="es" data-map-es>Instagram</tspan><tspan lang="zh" data-map-zh hidden>Instagram</tspan></text><text class="paper-note" x="59" y="56"><tspan lang="es" data-map-es>Botellas con y sin tapón</tspan><tspan lang="zh" data-map-zh hidden>有盖与无盖的瓶子</tspan></text></g></a><a href="#mapa-book" data-map-node="mapa-book" class="paper-node"><g transform="translate(767 171)"><rect rx="7" width="221" height="104"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><path d="M29 9C20 2 10 1 1 3l2 31c9-2 17 0 26 5 9-5 17-7 26-5l2-31C48 1 38 2 29 9zM29 9v30M10 12l13 3m-12 4 12 3m-11 5 11 2m12-14 12-3m-12 10 11-2"/></g><text class="paper-title" x="64" y="33"><tspan lang="es" data-map-es>Fotolibro</tspan><tspan lang="zh" data-map-zh hidden>摄影书</tspan></text><text class="paper-note" x="64" y="56"><tspan lang="es" data-map-es>El viaje de una botella</tspan><tspan lang="zh" data-map-zh hidden>《一只瓶子的旅程》</tspan></text></g></a><a href="#mapa-photos" data-map-node="mapa-photos" class="paper-node"><g transform="translate(203 418)"><rect rx="7" width="265" height="89"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><path d="M3 2h34v27H3zM11 31l13 7 20-30-5-3M8 24l8-10 5 5 4-5 8 10z"/><circle cx="27" cy="9" r="2"/></g><text class="paper-title" x="59" y="33"><tspan lang="es" data-map-es>Fotos del público</tspan><tspan lang="zh" data-map-zh hidden>观众的照片</tspan></text><text class="paper-note" x="59" y="56"><tspan lang="es" data-map-es>Invitación a participar</tspan><tspan lang="zh" data-map-zh hidden>邀请观众投稿</tspan></text></g></a><a href="#mapa-qr" data-map-node="mapa-qr" class="paper-node"><g transform="translate(812 30)"><rect rx="7" width="203" height="73"/><g transform="translate(14 21) scale(.8)" class="paper-icon"><path d="M2 2h10v10H2zM23 2h10v10H23zM2 23h10v10H2zM18 2v10m0 7h8v8h7m0-10v4m-15 9v5m7-2h10"/></g><text class="paper-title" x="59" y="33"><tspan lang="es" data-map-es>QR del libro</tspan><tspan lang="zh" data-map-zh hidden>书中二维码</tspan></text><text class="paper-note" x="59" y="56"><tspan lang="es" data-map-es>Vuelve a Instagram</tspan><tspan lang="zh" data-map-zh hidden>回到 Instagram</tspan></text></g></a></svg></div><div class="paper-details"><details id="mapa-web" name="paradas-botella"><summary><span lang="es" data-map-es>Web</span><span lang="zh" data-map-zh hidden>网站</span></summary><div class="paper-copy"><p lang="es" data-map-es>La web reúne el corto, el recorrido de la tapa y el contexto ambiental. Desde el perfil de Instagram se puede volver aquí.</p><p lang="zh" data-map-zh hidden>网站汇集短片、瓶盖旅程与环境背景；可从 Instagram 账号返回这里。</p></div></details><details id="mapa-film" name="paradas-botella"><summary><span lang="es" data-map-es>Cortometraje</span><span lang="zh" data-map-zh hidden>短片</span></summary><div class="paper-copy"><p lang="es" data-map-es>La historia empieza cuando el tapón se separa de la botella. El corto abre la pregunta que las otras piezas desarrollan.</p><p lang="zh" data-map-zh hidden>瓶盖脱离瓶身，故事从这里开始；另外两个媒介接着往下讲。</p><a href="#pelicula"><span lang="es" data-map-es>Ver el cortometraje ↑</span><span lang="zh" data-map-zh hidden>观看短片 ↑</span></a></div></details><details id="mapa-ig" name="paradas-botella"><summary><span lang="es" data-map-es>Instagram</span><span lang="zh" data-map-zh hidden>Instagram</span></summary><div class="paper-copy"><p lang="es" data-map-es>El perfil previsto es @elviajedeunabotella. Las fotos muestran botellas con y sin tapón e invitan a compartir nuevas imágenes.</p><p lang="zh" data-map-zh hidden>手绘稿记录的账号是 @elviajedeunabotella，通过有盖和无盖的照片邀请观众接着拍。</p></div></details><details id="mapa-book" name="paradas-botella"><summary><span lang="es" data-map-es>Fotolibro</span><span lang="zh" data-map-zh hidden>摄影书</span></summary><div class="paper-copy"><p lang="es" data-map-es>El viaje de una botella: una pieza de fotoperiodismo visual y divulgativa, con imágenes propias y materiales documentados.</p><p lang="zh" data-map-zh hidden>《一只瓶子的旅程》以摄影报道的方式讲述，用原创图片及有来源的资料做视觉科普。</p></div></details><details id="mapa-photos" name="paradas-botella"><summary><span lang="es" data-map-es>Fotos del público</span><span lang="zh" data-map-zh hidden>观众的照片</span></summary><div class="paper-copy"><p lang="es" data-map-es>El corto y el fotolibro invitan a fotografiar botellas; las aportaciones alimentan el perfil de Instagram.</p><p lang="zh" data-map-zh hidden>短片和摄影书都可以邀请观众拍摄瓶子，投稿回到 Instagram。</p></div></details><details id="mapa-qr" name="paradas-botella"><summary><span lang="es" data-map-es>QR del libro</span><span lang="zh" data-map-zh hidden>书中二维码</span></summary><div class="paper-copy"><p lang="es" data-map-es>En el esquema de clase, el código impreso lleva al perfil de Instagram. Su enlace se incorporará cuando esté confirmado.</p><p lang="zh" data-map-zh hidden>按课堂手绘稿，摄影书的二维码通向 Instagram；正式链接确认后再接入。</p></div></details></div></div></section>
+  <section class="section" id="mapa" aria-labelledby="mapa-title">
+    <div class="wrap">
+      <header class="route-head">
+        <div><p class="kicker"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体地图</span></p>
+          <h2 class="h2" id="mapa-title"><span lang="es" data-map-es>Del corto al fotolibro, y de vuelta</span><span lang="zh" data-map-zh hidden>从短片到摄影书，再回来</span></h2></div>
+        <div class="route-intro"><p lang="es" data-map-es>Una tapa cambia de lugar. La historia también: de la película a las fotos que hacemos y de esas fotos al papel.</p><p lang="zh" data-map-zh hidden>瓶盖换了地方，故事也换了媒介：从短片到我们拍下的照片，再从照片到纸上。</p></div>
+      </header>
+      <div class="route-tabs" hidden><button type="button" class="route-tab" id="ruta-tab-1" data-route-index="0"><span class="route-n" aria-hidden="true">01</span><span lang="es" data-map-es>Ver</span><span lang="zh" data-map-zh hidden>看见</span></button><button type="button" class="route-tab" id="ruta-tab-2" data-route-index="1"><span class="route-n" aria-hidden="true">02</span><span lang="es" data-map-es>Buscar</span><span lang="zh" data-map-zh hidden>去找</span></button><button type="button" class="route-tab" id="ruta-tab-3" data-route-index="2"><span class="route-n" aria-hidden="true">03</span><span lang="es" data-map-es>Volver</span><span lang="zh" data-map-zh hidden>带回来</span></button></div>
+      <article class="route-panel" id="ruta-1"><figure class="route-art route-film"><img src="assets/cap-01-mano.jpg" alt="Fotograma del corto / 短片剧照" loading="lazy" decoding="async" width="1000" height="563"><figcaption><span lang="es" data-map-es>01 / Fotograma del cortometraje</span><span lang="zh" data-map-zh hidden>01 / 短片剧照</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>01 / El corto</span><span lang="zh" data-map-zh hidden>01 / 短片</span></p><h3 class="h3"><span lang="es" data-map-es>Un gesto mínimo.</span><span lang="zh" data-map-zh hidden>一个小动作。</span></h3><p lang="es" data-map-es>El cortometraje sigue a un tapón que se separa de la botella. La web reúne la película y el contexto de lo que vemos.</p><p lang="zh" data-map-zh hidden>短片从瓶盖与瓶身分离讲起。网站把故事和背后的环境议题放在一起。</p><a class="route-action" href="#pelicula"><span lang="es" data-map-es>Ver el cortometraje ↑</span><span lang="zh" data-map-zh hidden>观看短片 ↑</span></a></div></article>
+      <article class="route-panel" id="ruta-2"><figure class="route-art route-graphic"><div class="route-object"><svg viewBox="0 0 280 146" aria-hidden="true" focusable="false"><defs><g id="rt-bottle"><path d="M37 9H57V32C57 42 79 46 79 67V119Q79 130 69 130H25Q15 130 15 119V67C15 46 37 42 37 32Z"/><path d="M27 81H67M27 94H67"/></g></defs><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(22 11) scale(.9)"><use href="#rt-bottle"/><path d="M33 8V0H61V8"/></g><g transform="translate(173 11) scale(.9)"><use href="#rt-bottle"/></g><path opacity=".6" stroke-dasharray="3 6" d="M140 25V120"/></g></svg><div class="route-figlabels"><span><span lang="es" data-map-es>Con tapón</span><span lang="zh" data-map-zh hidden>有盖</span></span><span><span lang="es" data-map-es>Sin tapón</span><span lang="zh" data-map-zh hidden>无盖</span></span></div></div><figcaption><span lang="es" data-map-es>02 / Guía de observación</span><span lang="zh" data-map-zh hidden>02 / 观察示意</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>02 / El archivo de fotos</span><span lang="zh" data-map-zh hidden>02 / 影像档案</span></p><h3 class="h3"><span lang="es" data-map-es>Mira lo que hay cerca.</span><span lang="zh" data-map-zh hidden>找找身边的瓶子。</span></h3><p lang="es" data-map-es>Busca una botella con tapón y otra sin él. Fíjate en dónde las encuentras y en qué cambia entre una imagen y otra. Instagram será el punto de encuentro de esas miradas.</p><p lang="zh" data-map-zh hidden>找找有盖和没盖的瓶子。看看它们出现在哪里、两张照片有什么差别。项目计划在 Instagram 汇集这些观察。</p><p class="route-status"><span lang="es" data-map-es>Publicaciones y enlace de participación por confirmar.</span><span lang="zh" data-map-zh hidden>帖子及参与链接待确认。</span></p></div></article>
+      <article class="route-panel" id="ruta-3"><figure class="route-art route-graphic route-book"><div class="route-object"><svg viewBox="0 0 280 146" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 27Q82 15 140 38Q198 15 260 27V115Q198 103 140 126Q82 103 20 115Z"/><path d="M140 38V126M166 63h64M166 74h50M166 85h57"/><path d="M60 58L112 62V92L60 87Z"/><path d="M67 81l10-11 11 8 7-5 10 12" opacity=".7"/><path d="M240 94h-7v7m14-7h4v7m-18 5v4h7m11-4v4h-4" stroke-dasharray="2 2"/></g></svg><div class="route-figlabels"><span><span lang="es" data-map-es>Página impresa</span><span lang="zh" data-map-zh hidden>纸上页面</span></span><span><span lang="es" data-map-es>Publicación digital</span><span lang="zh" data-map-zh hidden>数字帖子</span></span></div></div><figcaption><span lang="es" data-map-es>03 / Esquema editorial</span><span lang="zh" data-map-zh hidden>03 / 摄影书概念示意</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>03 / El fotolibro</span><span lang="zh" data-map-zh hidden>03 / 摄影书</span></p><h3 class="h3"><span lang="es" data-map-es>Del papel a la pantalla.</span><span lang="zh" data-map-zh hidden>从纸上回到屏幕。</span></h3><p lang="es" data-map-es>El fotolibro pone las imágenes en diálogo. La idea del QR es volver desde la página a la publicación de esa misma foto para seguir su historia.</p><p lang="zh" data-map-zh hidden>摄影书把照片放在一起对照着看。书中的二维码计划指向同一张照片对应的帖子，让读者接着看下去。</p><p class="route-status"><span lang="es" data-map-es>El fotolibro y su enlace aún no están disponibles en esta web.</span><span lang="zh" data-map-zh hidden>网站暂未开放摄影书和对应链接。</span></p></div></article>
+    </div>
+  </section>
 
   <section class="facts section" id="datos" data-dark>
     <div class="facts__bubbles" aria-hidden="true">
@@ -508,7 +526,43 @@
   };
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   update();
-  document.querySelectorAll('[data-map-node]').forEach(a => a.addEventListener('click', () => { const detail = document.getElementById(a.dataset.mapNode); if(detail) detail.open = true; }));
+  const route = document.querySelector('#mapa');
+  const bar = route.querySelector('.route-tabs');
+  const tabs = Array.from(bar.children);
+  const panels = Array.from(route.querySelectorAll('.route-panel'));
+  const select = (index, focus = false) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+  };
+  bar.setAttribute('role','tablist');
+  bar.setAttribute('aria-labelledby','mapa-title');
+  tabs.forEach((tab,i) => {
+    tab.setAttribute('role','tab');
+    tab.setAttribute('aria-controls',panels[i].id);
+    panels[i].setAttribute('role','tabpanel');
+    panels[i].setAttribute('aria-labelledby',tab.id);
+    panels[i].tabIndex=0;
+    tab.addEventListener('click',() => select(i));
+    tab.addEventListener('keydown',e => {
+      const n = tabs.length;
+      const keys = {ArrowRight:(i+1)%n, ArrowLeft:(i+n-1)%n, Home:0, End:n-1};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();
+      select(keys[e.key],true);
+    });
+  });
+  const deepLink = () => {
+    const index = panels.findIndex(panel => '#'+panel.id === location.hash);
+    if(index !== -1) select(index);
+  };
+  select(0);
+  bar.hidden = false;
+  deepLink();
+  addEventListener('hashchange',deepLink);
 })();
 </script>
 </body>
