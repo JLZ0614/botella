@@ -22,34 +22,51 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-#mapa{background:#e8e4d7;color:var(--ink);scroll-margin-top:1rem;padding-block:clamp(3.5rem,7vw,7.25rem)}
-#mapa [hidden], [data-map-es][hidden], [data-map-zh][hidden]{display:none!important}
-#mapa .route-head{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1rem,5vw,4.5rem);align-items:end;margin-bottom:clamp(1.65rem,4vw,3rem)}
-#mapa .kicker{margin-bottom:1rem;color:#315b55}
+#mapa{background:#e8e4d7;color:var(--ink);scroll-margin-top:.75rem;padding-block:clamp(3.2rem,7vw,6.6rem)}
+#mapa [hidden],[data-map-es][hidden],[data-map-zh][hidden]{display:none!important}
+#mapa .j-head{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(.65rem,5vw,4.5rem);align-items:end;margin-bottom:clamp(1.3rem,3vw,2.4rem)}
+#mapa .kicker{margin-bottom:.8rem;color:#315b55}
 #mapa h2{max-width:18ch;font-size:clamp(2.35rem,5.25vw,4.5rem)}
-#mapa .route-intro{max-width:38ch;color:var(--ink-soft)}
-#mapa .route-intro p{margin:0}
-#mapa .route-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #919c90;border-bottom:1px solid #919c90;margin-bottom:1rem;gap:clamp(.15rem,2vw,2rem)}
-#mapa .route-tab{position:relative;display:flex;align-items:baseline;gap:clamp(.35rem,1.4vw,1.3rem);cursor:pointer;border:0;background:transparent;text-align:left;padding:.6rem clamp(.25rem,1.2vw,1rem);color:#345a54;font-family:var(--font-display);font-size:clamp(1.15rem,2.2vw,1.85rem);line-height:1.25;min-height:44px}
-#mapa .route-tab[aria-selected="true"]{color:#112b27}
-#mapa .route-tab[aria-selected="true"]::after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:#1f5147}
-#mapa .route-tab:hover{background:#f5f0e5}
-#mapa .route-n,#mapa .route-meta,#mapa figcaption{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase}
-#mapa .route-panel{display:grid;grid-template-columns:1.42fr 1fr;min-width:0;background:#f6f1e7;margin:0 0 1rem}
-#mapa .route-art{display:grid;grid-template-rows:1fr auto;min-width:0;margin:0;background:#112e34;color:#f6f1e7}
-#mapa .route-art img{width:100%;height:auto;aspect-ratio:16/9;align-self:stretch;object-fit:cover}
-#mapa figcaption{padding:.75rem 1rem;color:#d9e3dc}
-#mapa .route-graphic{background:#1d443e}.route-book{background:#233e44!important}
-#mapa .route-object{display:grid;align-content:center;aspect-ratio:16/9;min-height:0;padding:5% 8% 2%;color:#e6c691}
-#mapa .route-object svg{display:block;width:min(78%,360px);margin-inline:auto;max-height:calc(100% - 1rem)}
-#mapa .route-figlabels{display:grid;grid-template-columns:repeat(2,1fr);max-width:380px;margin:0 auto;width:100%;text-align:center;font-size:.82rem;color:#f6f1e7}
-#mapa .route-story{align-self:center;padding:clamp(1.15rem,4.3vw,3.8rem);min-width:0}
-#mapa .route-story h3{margin:.5rem 0 .7rem;font-size:clamp(1.85rem,3.1vw,3.05rem);text-wrap:balance}
-#mapa .route-story p{margin:0}
-#mapa .route-meta{color:#315b55}
-#mapa .route-action{display:inline-flex;align-items:center;min-height:44px;margin-top:.7rem;font-weight:650;color:#204e45;text-underline-offset:.2em}
-#mapa .route-story .route-status{margin-top:1.15rem;padding-top:.7rem;border-top:1px solid #c5c6b7;font-size:.83rem;color:#40534a}
-@media(max-width:740px){#mapa .route-head,#mapa .route-panel{grid-template-columns:1fr}#mapa .route-story{padding:1.15rem}#mapa .route-head{gap:.65rem}#mapa .route-art img{max-height:340px}#mapa .route-object{max-height:340px}}
+#mapa .j-intro{max-width:36ch;color:var(--ink-soft);margin:0}
+#mapa .j-map{position:relative;isolation:isolate;overflow:hidden;height:clamp(310px,33vw,390px);background:#102e36;color:#fbf4df;border:1px solid #33565a}
+#mapa .j-map::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 68% 115%,#36716882,transparent 58%),radial-gradient(ellipse at 5% 0%,#306464,transparent 53%);z-index:-1}
+#mapa .j-stamp{position:absolute;top:17px;left:20px;margin:0;font:10px/1.35 var(--font-mono);letter-spacing:.15em;color:#d4dfd4}
+#mapa .j-stamp span{margin-left:.5rem;color:#f0c77e}
+#mapa .journey-water{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#mapa .journey-water path:not([fill]){fill:none}
+#mapa .j-wake{stroke:#6bb29f;stroke-opacity:.17;stroke-width:30;vector-effect:non-scaling-stroke}
+#mapa .j-course{stroke:#9dd7b7;stroke-width:2.5;vector-effect:non-scaling-stroke}
+#mapa .j-loop{stroke:#f0c77e;stroke-width:1.9;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
+#mapa .water-tall{display:none}
+#mapa .j-pins{list-style:none;padding:0;margin:0;position:absolute;inset:0;pointer-events:none}
+#mapa .j-pos{position:absolute;transform:translateX(-50%);width:clamp(122px,22%,205px);margin-top:-24px}
+#mapa .j-pos-1{left:13%;top:36.4%}#mapa .j-pos-2{left:38%;top:62.8%}#mapa .j-pos-3{left:62%;top:34.7%}#mapa .j-pos-4{left:87%;top:58.3%}
+#mapa .j-pin{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;text-decoration:none;padding:0 2px;color:#fbf4df;line-height:1.2}
+#mapa .j-icon{box-sizing:border-box;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:2px solid #a7d6ba;background:#153941;color:#f3ead4;box-shadow:0 0 0 4px #14383dc9}
+#mapa .j-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#mapa .j-pin[aria-current="true"] .j-icon,#mapa .j-pin:hover .j-icon{background:#f0c77e;color:#132d31;border-color:#f0c77e}
+#mapa .j-pin-name{font-weight:680;max-width:100%;font-size:clamp(.87rem,1.35vw,1.03rem);padding:4px 7px;background:#102e36}
+#mapa .j-pin-name small{font-family:var(--font-mono);margin-right:.22em;color:#a7d6ba}
+#mapa .j-legend{display:flex;flex-wrap:wrap;column-gap:1.65rem;row-gap:.2rem;margin:.75rem 0;color:#31564f;font-size:.81rem}
+#mapa .j-legend>span{display:flex;align-items:center;gap:.45rem}
+#mapa .j-legend>span::before{content:"";width:20px;flex:none;border-top:2px solid #467e68}
+#mapa .j-legend>span+span::before{border-top:2px dashed #87602e}
+#mapa .j-info{margin-top:1rem;background:#f6f1e7;border-top:2px solid #457966}
+#mapa .j-detail{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(.8rem,3vw,2rem);align-items:start;padding:clamp(1rem,3vw,2rem);scroll-margin-top:1rem}
+#mapa .j-detail+.j-detail:not([hidden]){border-top:1px solid #dbd8cb}
+#mapa .j-info.is-interactive .j-detail{border:0}
+#mapa .j-index{font:500 clamp(1.35rem,3vw,2.45rem)/1.1 var(--font-mono);color:#315b55}
+#mapa .j-detail h3{margin:0 0 .45rem}
+#mapa .j-detail p{margin:0;max-width:72ch}
+#mapa .j-detail a{display:inline-block;margin-top:.5rem;color:#204e45;font-weight:650;text-underline-offset:.18em}
+@media(max-width:680px){
+ #mapa .j-head{grid-template-columns:1fr}
+ #mapa .j-map{height:clamp(390px,105vw,465px)}
+ #mapa .water-tall{display:block}#mapa .water-wide{display:none}
+ #mapa .j-pos{width:min(50%,180px)}
+ #mapa .j-pos-1{left:31%;top:13.27%}#mapa .j-pos-2{left:69%;top:37.55%}#mapa .j-pos-3{left:31%;top:62.04%}#mapa .j-pos-4{left:69%;top:87.14%}
+ #mapa .j-stamp{top:9px;left:11px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -353,15 +370,15 @@
   <!-- ── LOS DATOS ──────────────────────────────────────── -->
   <section class="section" id="mapa" aria-labelledby="mapa-title">
     <div class="wrap">
-      <header class="route-head">
-        <div><p class="kicker"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体地图</span></p>
-          <h2 class="h2" id="mapa-title"><span lang="es" data-map-es>Del corto al fotolibro, y de vuelta</span><span lang="zh" data-map-zh hidden>从短片到摄影书，再回来</span></h2></div>
-        <div class="route-intro"><p lang="es" data-map-es>Una tapa cambia de lugar. La historia también: de la película a las fotos que hacemos y de esas fotos al papel.</p><p lang="zh" data-map-zh hidden>瓶盖换了地方，故事也换了媒介：从短片到我们拍下的照片，再从照片到纸上。</p></div>
-      </header>
-      <div class="route-tabs" hidden><button type="button" class="route-tab" id="ruta-tab-1" data-route-index="0"><span class="route-n" aria-hidden="true">01</span><span lang="es" data-map-es>Ver</span><span lang="zh" data-map-zh hidden>看见</span></button><button type="button" class="route-tab" id="ruta-tab-2" data-route-index="1"><span class="route-n" aria-hidden="true">02</span><span lang="es" data-map-es>Buscar</span><span lang="zh" data-map-zh hidden>去找</span></button><button type="button" class="route-tab" id="ruta-tab-3" data-route-index="2"><span class="route-n" aria-hidden="true">03</span><span lang="es" data-map-es>Volver</span><span lang="zh" data-map-zh hidden>带回来</span></button></div>
-      <article class="route-panel" id="ruta-1"><figure class="route-art route-film"><img src="assets/cap-01-mano.jpg" alt="Fotograma del corto / 短片剧照" loading="lazy" decoding="async" width="1000" height="563"><figcaption><span lang="es" data-map-es>01 / Fotograma del cortometraje</span><span lang="zh" data-map-zh hidden>01 / 短片剧照</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>01 / El corto</span><span lang="zh" data-map-zh hidden>01 / 短片</span></p><h3 class="h3"><span lang="es" data-map-es>Un gesto mínimo.</span><span lang="zh" data-map-zh hidden>一个小动作。</span></h3><p lang="es" data-map-es>El cortometraje sigue a un tapón que se separa de la botella. La web reúne la película y el contexto de lo que vemos.</p><p lang="zh" data-map-zh hidden>短片从瓶盖与瓶身分离讲起。网站把故事和背后的环境议题放在一起。</p><a class="route-action" href="#pelicula"><span lang="es" data-map-es>Ver el cortometraje ↑</span><span lang="zh" data-map-zh hidden>观看短片 ↑</span></a></div></article>
-      <article class="route-panel" id="ruta-2"><figure class="route-art route-graphic"><div class="route-object"><svg viewBox="0 0 280 146" aria-hidden="true" focusable="false"><defs><g id="rt-bottle"><path d="M37 9H57V32C57 42 79 46 79 67V119Q79 130 69 130H25Q15 130 15 119V67C15 46 37 42 37 32Z"/><path d="M27 81H67M27 94H67"/></g></defs><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(22 11) scale(.9)"><use href="#rt-bottle"/><path d="M33 8V0H61V8"/></g><g transform="translate(173 11) scale(.9)"><use href="#rt-bottle"/></g><path opacity=".6" stroke-dasharray="3 6" d="M140 25V120"/></g></svg><div class="route-figlabels"><span><span lang="es" data-map-es>Con tapón</span><span lang="zh" data-map-zh hidden>有盖</span></span><span><span lang="es" data-map-es>Sin tapón</span><span lang="zh" data-map-zh hidden>无盖</span></span></div></div><figcaption><span lang="es" data-map-es>02 / Guía de observación</span><span lang="zh" data-map-zh hidden>02 / 观察示意</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>02 / El archivo de fotos</span><span lang="zh" data-map-zh hidden>02 / 影像档案</span></p><h3 class="h3"><span lang="es" data-map-es>Mira lo que hay cerca.</span><span lang="zh" data-map-zh hidden>找找身边的瓶子。</span></h3><p lang="es" data-map-es>Busca una botella con tapón y otra sin él. Fíjate en dónde las encuentras y en qué cambia entre una imagen y otra. Instagram será el punto de encuentro de esas miradas.</p><p lang="zh" data-map-zh hidden>找找有盖和没盖的瓶子。看看它们出现在哪里、两张照片有什么差别。项目计划在 Instagram 汇集这些观察。</p><p class="route-status"><span lang="es" data-map-es>Publicaciones y enlace de participación por confirmar.</span><span lang="zh" data-map-zh hidden>帖子及参与链接待确认。</span></p></div></article>
-      <article class="route-panel" id="ruta-3"><figure class="route-art route-graphic route-book"><div class="route-object"><svg viewBox="0 0 280 146" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 27Q82 15 140 38Q198 15 260 27V115Q198 103 140 126Q82 103 20 115Z"/><path d="M140 38V126M166 63h64M166 74h50M166 85h57"/><path d="M60 58L112 62V92L60 87Z"/><path d="M67 81l10-11 11 8 7-5 10 12" opacity=".7"/><path d="M240 94h-7v7m14-7h4v7m-18 5v4h7m11-4v4h-4" stroke-dasharray="2 2"/></g></svg><div class="route-figlabels"><span><span lang="es" data-map-es>Página impresa</span><span lang="zh" data-map-zh hidden>纸上页面</span></span><span><span lang="es" data-map-es>Publicación digital</span><span lang="zh" data-map-zh hidden>数字帖子</span></span></div></div><figcaption><span lang="es" data-map-es>03 / Esquema editorial</span><span lang="zh" data-map-zh hidden>03 / 摄影书概念示意</span></figcaption></figure><div class="route-story"><p class="route-meta"><span lang="es" data-map-es>03 / El fotolibro</span><span lang="zh" data-map-zh hidden>03 / 摄影书</span></p><h3 class="h3"><span lang="es" data-map-es>Del papel a la pantalla.</span><span lang="zh" data-map-zh hidden>从纸上回到屏幕。</span></h3><p lang="es" data-map-es>El fotolibro pone las imágenes en diálogo. La idea del QR es volver desde la página a la publicación de esa misma foto para seguir su historia.</p><p lang="zh" data-map-zh hidden>摄影书把照片放在一起对照着看。书中的二维码计划指向同一张照片对应的帖子，让读者接着看下去。</p><p class="route-status"><span lang="es" data-map-es>El fotolibro y su enlace aún no están disponibles en esta web.</span><span lang="zh" data-map-zh hidden>网站暂未开放摄影书和对应链接。</span></p></div></article>
+      <header class="j-head"><div><p class="kicker"><span lang="es" data-map-es>Mapa transmedia</span><span lang="zh" data-map-zh hidden>跨媒体互动地图</span></p><h2 class="h2" id="mapa-title"><span lang="es" data-map-es>La ruta de una tapa</span><span lang="zh" data-map-zh hidden>一只瓶盖的路线</span></h2></div><p class="j-intro"><span lang="es" data-map-es>Del corto a las fotos del público y de ahí al fotolibro. Pulsa una parada para explorar la ruta.</span><span lang="zh" data-map-zh hidden>从短片到观众拍下的照片，再到摄影书。点地图上的任意一站查看。</span></p></header>
+      <div class="j-map">
+        <svg class="journey-water water-wide" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="j-end-water-wide" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5 3-5 3" fill="none" stroke="#f0c77e" stroke-width="1.5"/></marker></defs><path class="j-wake" d="M130 131 C224 130 260 226 380 226 S526 125 620 125 S772 210 870 210"/><path class="j-course" d="M130 131 C224 130 260 226 380 226 S526 125 620 125 S772 210 870 210"/><path class="j-loop" d="M876 234C953 311 824 330 733 301S619 241 620 195" marker-end="url(#j-end-water-wide)"/></svg>
+        <svg class="journey-water water-tall" viewBox="0 0 1000 490" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="j-end-water-tall" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5 3-5 3" fill="none" stroke="#f0c77e" stroke-width="1.5"/></marker></defs><path class="j-wake" d="M310 65 C315 132 690 126 690 184 S310 257 310 304 S690 379 690 427"/><path class="j-course" d="M310 65 C315 132 690 126 690 184 S310 257 310 304 S690 379 690 427"/><path class="j-loop" d="M755 436C928 433 943 350 821 313S551 291 421 303" marker-end="url(#j-end-water-tall)"/></svg>
+        <p class="j-stamp" aria-hidden="true">UNA TAPA DE BOTELLA <span>↗</span></p>
+        <ol class="j-pins"><li class="j-pos j-pos-1"><a class="j-pin" href="#ruta-1" data-j-pin="0"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M10 9l5 3-5 3z"/></svg></span><span class="j-pin-name"><small>01</small> <span lang="es" data-map-es>Web y corto</span><span lang="zh" data-map-zh hidden>网站与短片</span></span></a></li><li class="j-pos j-pos-2"><a class="j-pin" href="#ruta-2" data-j-pin="1"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v13H3z M6 16l4-4 3 3 2-2 3 3 M16 9h.01"/></svg></span><span class="j-pin-name"><small>02</small> <span lang="es" data-map-es>Fotos del público</span><span lang="zh" data-map-zh hidden>观众的照片</span></span></a></li><li class="j-pos j-pos-3"><a class="j-pin" href="#ruta-3" data-j-pin="2"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z M9 4v16 M4 10h16 M4 15h16"/></svg></span><span class="j-pin-name"><small>03</small> <span lang="es" data-map-es>Archivo en Instagram</span><span lang="zh" data-map-zh hidden>Instagram 影像档案</span></span></a></li><li class="j-pos j-pos-4"><a class="j-pin" href="#ruta-4" data-j-pin="3"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5q5-2 9 2 4-4 9-2v13q-5-2-9 2-4-4-9-2z M12 7v13"/></svg></span><span class="j-pin-name"><small>04</small> <span lang="es" data-map-es>Fotolibro</span><span lang="zh" data-map-zh hidden>摄影书</span></span></a></li></ol>
+      </div>
+      <p class="j-legend"><span><span lang="es" data-map-es>Ruta principal</span><span lang="zh" data-map-zh hidden>主要路线</span></span><span><span lang="es" data-map-es>Vuelta a la foto mediante el QR del libro (prevista)</span><span lang="zh" data-map-zh hidden>虚线：计划从书中扫码回到原照片</span></span></p>
+      <div class="j-info"><article id="ruta-1" class="j-detail" tabindex="-1"><span class="j-index" aria-hidden="true">01</span><div><h3 class="h3"><span lang="es" data-map-es>Empieza aquí</span><span lang="zh" data-map-zh hidden>故事起点</span></h3><p><span lang="es" data-map-es>La película abre la historia de un tapón que se separa de la botella. La web permite ver el corto y consultar su contexto ambiental.</span><span lang="zh" data-map-zh hidden>短片从瓶盖和瓶身分离讲起。在网站上可以观看短片、阅读相关的环境背景。</span></p><a href="#pelicula"><span lang="es" data-map-es>Ver el cortometraje ↑</span><span lang="zh" data-map-zh hidden>观看短片 ↑</span></a></div></article><article id="ruta-2" class="j-detail" tabindex="-1"><span class="j-index" aria-hidden="true">02</span><div><h3 class="h3"><span lang="es" data-map-es>Mira a tu alrededor</span><span lang="zh" data-map-zh hidden>观察身边</span></h3><p><span lang="es" data-map-es>Busca una botella con tapón y otra sin él. Fíjate en dónde las encuentras y en qué cambia entre las dos imágenes.</span><span lang="zh" data-map-zh hidden>找找有盖和没盖的瓶子，留意它们出现在哪里、两张照片有什么差别。</span></p></div></article><article id="ruta-3" class="j-detail" tabindex="-1"><span class="j-index" aria-hidden="true">03</span><div><h3 class="h3"><span lang="es" data-map-es>Reúne las miradas</span><span lang="zh" data-map-zh hidden>汇集照片</span></h3><p><span lang="es" data-map-es>La idea del archivo es reunir las observaciones del público y ponerlas en común. Las publicaciones y la vía de participación aún no están enlazadas.</span><span lang="zh" data-map-zh hidden>影像档案计划汇集大家拍下的照片。网站暂未接入正式帖子及投稿入口。</span></p></div></article><article id="ruta-4" class="j-detail" tabindex="-1"><span class="j-index" aria-hidden="true">04</span><div><h3 class="h3"><span lang="es" data-map-es>Del archivo al papel</span><span lang="zh" data-map-zh hidden>从影像到纸上</span></h3><p><span lang="es" data-map-es>El fotolibro propone leer las fotos en secuencia. El siguiente paso sería volver desde una página, mediante un QR, a la publicación de esa misma foto. El destino del código aún no está confirmado.</span><span lang="zh" data-map-zh hidden>摄影书把照片编排成一段有顺序的故事。书中的二维码计划连回同一张照片对应的帖子，正式链接待确认。</span></p></div></article></div>
     </div>
   </section>
 
@@ -527,42 +544,28 @@
   new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   update();
   const route = document.querySelector('#mapa');
-  const bar = route.querySelector('.route-tabs');
-  const tabs = Array.from(bar.children);
-  const panels = Array.from(route.querySelectorAll('.route-panel'));
-  const select = (index, focus = false) => {
-    tabs.forEach((tab, i) => {
-      tab.setAttribute('aria-selected', String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
+  const links = Array.from(route.querySelectorAll('[data-j-pin]'));
+  const panels = Array.from(route.querySelectorAll('.j-detail'));
+  const matchHash = () => panels.findIndex(panel => '#'+panel.id === location.hash);
+  const select = (i) => {
+    links.forEach((link,j)=>{
+      if(j===i) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+      panels[j].hidden = i !== j;
     });
-    if (focus) tabs[index].focus();
   };
-  bar.setAttribute('role','tablist');
-  bar.setAttribute('aria-labelledby','mapa-title');
-  tabs.forEach((tab,i) => {
-    tab.setAttribute('role','tab');
-    tab.setAttribute('aria-controls',panels[i].id);
-    panels[i].setAttribute('role','tabpanel');
-    panels[i].setAttribute('aria-labelledby',tab.id);
-    panels[i].tabIndex=0;
-    tab.addEventListener('click',() => select(i));
-    tab.addEventListener('keydown',e => {
-      const n = tabs.length;
-      const keys = {ArrowRight:(i+1)%n, ArrowLeft:(i+n-1)%n, Home:0, End:n-1};
-      if (!Object.hasOwn(keys,e.key)) return;
-      e.preventDefault();
-      select(keys[e.key],true);
-    });
-  });
-  const deepLink = () => {
-    const index = panels.findIndex(panel => '#'+panel.id === location.hash);
-    if(index !== -1) select(index);
-  };
-  select(0);
-  bar.hidden = false;
-  deepLink();
-  addEventListener('hashchange',deepLink);
+  links.forEach((link,i)=>link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+    event.preventDefault();
+    select(i);
+    history.replaceState(null,'',link.getAttribute('href'));
+    panels[i].focus({preventScroll:true});
+    const rect=panels[i].getBoundingClientRect();
+    if(rect.top>innerHeight-115) panels[i].scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }));
+  addEventListener('hashchange',()=>{const i=matchHash();if(i!==-1)select(i);});
+  route.querySelector('.j-info').classList.add('is-interactive');
+  select(Math.max(0,matchHash()));
 })();
 </script>
 </body>
